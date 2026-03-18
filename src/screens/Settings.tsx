@@ -39,6 +39,33 @@ const FREQ_LABELS: Record<RecurringTemplate['frequency'], string> = {
   daily: 'Daily', weekly: 'Weekly', monthly: 'Monthly',
 };
 
+function Section({ title, children, isDark }: { title: string; children: React.ReactNode; isDark: boolean }) {
+  const sectionBg = isDark ? '#1A1A1A' : '#FFFFFF';
+  const subColor = isDark ? '#9CA3AF' : '#6B7280';
+  return (
+    <View style={{ marginBottom: 24 }}>
+      <Text
+        style={{
+          color: subColor, fontSize: 12, fontWeight: '600',
+          textTransform: 'uppercase', letterSpacing: 0.8,
+          marginBottom: 10, marginLeft: 4,
+        }}
+      >
+        {title}
+      </Text>
+      <View
+        style={{
+          backgroundColor: sectionBg, borderRadius: 16, padding: 16,
+          shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: isDark ? 0.3 : 0.05, shadowRadius: 6, elevation: 2,
+        }}
+      >
+        {children}
+      </View>
+    </View>
+  );
+}
+
 export default function Settings() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === 'dark';
@@ -315,32 +342,8 @@ export default function Settings() {
   const bg = isDark ? '#0F0F0F' : '#F8F9FA';
   const textColor = isDark ? '#F9FAFB' : '#111827';
   const subColor = isDark ? '#9CA3AF' : '#6B7280';
-  const sectionBg = isDark ? '#1A1A1A' : '#FFFFFF';
   const borderColor = isDark ? '#252525' : '#F3F4F6';
   const inputBg = isDark ? '#252525' : '#F9FAFB';
-
-  const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <View style={{ marginBottom: 24 }}>
-      <Text
-        style={{
-          color: subColor, fontSize: 12, fontWeight: '600',
-          textTransform: 'uppercase', letterSpacing: 0.8,
-          marginBottom: 10, marginLeft: 4,
-        }}
-      >
-        {title}
-      </Text>
-      <View
-        style={{
-          backgroundColor: sectionBg, borderRadius: 16, padding: 16,
-          shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: isDark ? 0.3 : 0.05, shadowRadius: 6, elevation: 2,
-        }}
-      >
-        {children}
-      </View>
-    </View>
-  );
 
   return (
     <View style={{ flex: 1, backgroundColor: bg }}>
@@ -358,7 +361,7 @@ export default function Settings() {
           </Text>
 
           {/* Appearance */}
-          <Section title="Appearance">
+          <Section title="Appearance" isDark={isDark}>
             <Text style={{ color: subColor, fontSize: 13, marginBottom: 12 }}>
               Choose your preferred theme
             </Text>
@@ -366,7 +369,7 @@ export default function Settings() {
           </Section>
 
           {/* Monthly Budget */}
-          <Section title="Budget">
+          <Section title="Budget" isDark={isDark}>
             <Text style={{ color: textColor, fontSize: 15, fontWeight: '600', marginBottom: 4 }}>
               Monthly Spending Limit
             </Text>
@@ -404,7 +407,7 @@ export default function Settings() {
           </Section>
 
           {/* Category Budgets */}
-          <Section title="Category Budgets">
+          <Section title="Category Budgets" isDark={isDark}>
             <Text style={{ color: subColor, fontSize: 13, lineHeight: 18, marginBottom: 16 }}>
               Set per-category limits. Progress bars appear in Analytics.
             </Text>
@@ -461,7 +464,7 @@ export default function Settings() {
           </Section>
 
           {/* Recurring Templates */}
-          <Section title="Recurring Expenses">
+          <Section title="Recurring Expenses" isDark={isDark}>
             {templates.length === 0 ? (
               <Text style={{ color: subColor, fontSize: 13, textAlign: 'center', paddingVertical: 8 }}>
                 No recurring expenses yet.{'\n'}Add one when creating an expense.
@@ -532,7 +535,7 @@ export default function Settings() {
           </Section>
 
           {/* Categories */}
-          <Section title="Categories">
+          <Section title="Categories" isDark={isDark}>
             <Text style={{ color: subColor, fontSize: 13, lineHeight: 18, marginBottom: 14 }}>
               Reorder categories or add custom ones. Custom categories can also be edited or deleted.
             </Text>
@@ -717,7 +720,7 @@ export default function Settings() {
           </Modal>
 
           {/* Security */}
-          <Section title="Security">
+          <Section title="Security" isDark={isDark}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 4 }}>
               <View style={{ flex: 1 }}>
                 <Text style={{ color: textColor, fontSize: 15, fontWeight: '600' }}>App Lock</Text>
@@ -804,7 +807,7 @@ export default function Settings() {
           </Modal>
 
           {/* Data Export */}
-          <Section title="Data">
+          <Section title="Data" isDark={isDark}>
             <Text style={{ color: textColor, fontSize: 15, fontWeight: '600', marginBottom: 4 }}>
               Export Expenses as CSV
             </Text>
@@ -903,7 +906,7 @@ export default function Settings() {
           </Section>
 
           {/* About */}
-          <Section title="About">
+          <Section title="About" isDark={isDark}>
             <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
               <View
                 style={{
