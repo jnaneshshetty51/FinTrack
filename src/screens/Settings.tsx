@@ -391,11 +391,13 @@ export default function Settings() {
                 keyboardType="decimal-pad"
                 style={{ flex: 1, color: textColor, fontSize: 17, fontWeight: '600' }}
               />
-              {budgetInput.length > 0 && (
-                <TouchableOpacity onPress={() => setBudgetInput('')}>
-                  <Ionicons name="close-circle" size={18} color={isDark ? '#4B5563' : '#9CA3AF'} />
-                </TouchableOpacity>
-              )}
+              <TouchableOpacity
+                onPress={() => setBudgetInput('')}
+                style={{ opacity: budgetInput.length > 0 ? 1 : 0 }}
+                pointerEvents={budgetInput.length > 0 ? 'auto' : 'none'}
+              >
+                <Ionicons name="close-circle" size={18} color={isDark ? '#4B5563' : '#9CA3AF'} />
+              </TouchableOpacity>
             </View>
 
             <Button label="Save Budget" onPress={handleSaveBudget} />
